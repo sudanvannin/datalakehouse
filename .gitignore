@@ -31,3 +31,6 @@ Thumbs.db
 
 # Temporary test artifacts
 pytest-cache-files-*
+.pytest_tmp/
+tests/runtime/**/*.parquet
+tests/runtime/**/*.json

@@ -178,6 +178,10 @@ DEFAULT_ARCHITECTURE = PlatformArchitecture(
             purpose="Shared Python contracts and reusable platform metadata.",
         ),
         RepositoryArea(
+            path="src/mobility_data_platform/ingestion",
+            purpose="Reusable raw ingestion code for external datasets.",
+        ),
+        RepositoryArea(
             path="tests",
             purpose="Automated validation across unit and integration boundaries.",
         ),
