@@ -1,6 +1,6 @@
 # Mobility Data Platform
 
-This repository starts with Feature 1: the production-style foundation for a lakehouse-based mobility analytics platform.
+This repository starts with the platform foundation and now includes Feature 2: the Terraform baseline for an S3-backed lakehouse.
 
 ## Why this structure exists
 
@@ -44,5 +44,6 @@ This keeps infrastructure, pipelines, orchestration, and product code decoupled 
 ## Local validation
 
 ```bash
+terraform fmt -check -recursive terraform
 python -m pytest
 ```

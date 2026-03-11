@@ -94,8 +94,16 @@ DEFAULT_ARCHITECTURE = PlatformArchitecture(
             purpose="Reusable Terraform modules shared across environments.",
         ),
         RepositoryArea(
+            path="terraform/modules/lakehouse_storage",
+            purpose="Reusable S3 lakehouse storage module.",
+        ),
+        RepositoryArea(
             path="terraform/environments",
             purpose="Environment-specific Terraform entrypoints.",
+        ),
+        RepositoryArea(
+            path="terraform/environments/dev",
+            purpose="Development environment Terraform entrypoint.",
         ),
         RepositoryArea(
             path="spark",
