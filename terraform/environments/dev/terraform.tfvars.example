@@ -1,0 +1,9 @@
+aws_region         = "us-east-1"
+project            = "mobility"
+environment        = "dev"
+bucket_name_prefix = "mobility-dev-123456789012"
+force_destroy      = false
+
+additional_tags = {
+  owner = "data-platform"
+}
