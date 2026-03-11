@@ -1,6 +1,9 @@
 # Mobility Data Platform
 
-This repository starts with the platform foundation and now includes Feature 2: the Terraform baseline for an S3-backed lakehouse.
+This repository starts with the platform foundation and now includes:
+
+- Feature 2: the Terraform baseline for an S3-backed lakehouse.
+- Feature 3: a raw ingestion component for NYC Taxi source files.
 
 ## Why this structure exists
 
@@ -46,4 +49,15 @@ This keeps infrastructure, pipelines, orchestration, and product code decoupled 
 ```bash
 terraform fmt -check -recursive terraform
 python -m pytest
+```
+
+## NYC Taxi Raw Ingestion
+
+The first ingestion feature lands official NYC Taxi parquet files into the RAW layer without transforming them.
+
+Local test run:
+
+```bash
+$env:PYTHONPATH="src"
+python -m mobility_data_platform.ingestion.nyc_taxi --dataset-type yellow --year 2024 --month 1 --local-raw-root .local/raw
 ```
