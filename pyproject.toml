@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mobility-data-platform"
+version = "0.1.0"
+description = "Repository foundation for a mobility lakehouse platform."
+readme = "README.md"
+requires-python = ">=3.12"
+authors = [{ name = "Data Platform Team" }]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=9.0.0,<10.0.0"]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+minversion = "9.0"
+addopts = "-ra -p no:cacheprovider"
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP"]
