@@ -182,6 +182,10 @@ DEFAULT_ARCHITECTURE = PlatformArchitecture(
             purpose="Reusable raw ingestion code for external datasets.",
         ),
         RepositoryArea(
+            path="src/mobility_data_platform/bronze",
+            purpose="Reusable Bronze-layer planning code for Spark pipelines.",
+        ),
+        RepositoryArea(
             path="tests",
             purpose="Automated validation across unit and integration boundaries.",
         ),

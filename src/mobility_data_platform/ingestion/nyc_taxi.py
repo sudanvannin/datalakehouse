@@ -108,6 +108,14 @@ class RawIngestionManifest:
     def to_json(self) -> str:
         return json.dumps(asdict(self), indent=2, sort_keys=True)
 
+    @classmethod
+    def from_json(cls, payload: str) -> "RawIngestionManifest":
+        return cls(**json.loads(payload))
+
+    @classmethod
+    def from_path(cls, path: Path) -> "RawIngestionManifest":
+        return cls.from_json(path.read_text(encoding="utf-8"))
+
 
 @dataclass(frozen=True, slots=True)
 class RawIngestionResult:
