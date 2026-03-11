@@ -4,6 +4,7 @@ This repository starts with the platform foundation and now includes:
 
 - Feature 2: the Terraform baseline for an S3-backed lakehouse.
 - Feature 3: a raw ingestion component for NYC Taxi source files.
+- Feature 4: a Spark Bronze pipeline contract for Iceberg-backed NYC Taxi trips.
 
 ## Why this structure exists
 
@@ -60,4 +61,15 @@ Local test run:
 ```bash
 $env:PYTHONPATH="src"
 python -m mobility_data_platform.ingestion.nyc_taxi --dataset-type yellow --year 2024 --month 1 --local-raw-root .local/raw
+```
+
+## NYC Taxi Bronze Pipeline
+
+The Bronze pipeline reads a RAW ingestion manifest, standardizes the supported taxi datasets into a canonical trip schema, and writes an Iceberg table.
+
+Local contract checks:
+
+```bash
+$env:PYTHONPATH="src"
+python -m pytest tests/unit/test_nyc_taxi_bronze.py
 ```
