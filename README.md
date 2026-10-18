@@ -1,9 +1,28 @@
 # Mobility Data Platform
 
-This repository starts with the platform foundation and now includes:
+An AWS lakehouse for urban mobility data (NYC Taxi, weather, traffic), built incrementally with production practices: infrastructure as code, layered storage, tests from day one.
 
-- Feature 2: the Terraform baseline for an S3-backed lakehouse.
-- Feature 3: a raw ingestion component for NYC Taxi source files.
+```mermaid
+flowchart LR
+    src[NYC TLC parquet files] --> ing[Python ingestion]
+    ing --> raw[(S3 RAW)]
+    raw --> bronze[(BRONZE<br/>Spark + Iceberg)]
+    bronze --> silver[(SILVER)]
+    silver --> gold[(GOLD)]
+    gold --> athena[Athena / Analytics API]
+    af[Airflow] -.orchestrates.-> ing
+    af -.-> bronze
+    tf[Terraform] -.provisions.-> raw
+```
+
+## Status
+
+| Stage | Status |
+|---|---|
+| Repository architecture and layout contracts | Done |
+| Terraform baseline for the S3 lakehouse (`terraform/`) | Done |
+| NYC Taxi RAW ingestion (`src/mobility_data_platform/ingestion`) | Done |
+| Spark Bronze/Silver/Gold, Airflow, data contracts, quality, API | Planned, see [roadmap.md](roadmap.md) |
 
 ## Why this structure exists
 
@@ -58,6 +77,12 @@ The first ingestion feature lands official NYC Taxi parquet files into the RAW l
 Local test run:
 
 ```bash
+# Linux/macOS
+PYTHONPATH=src python -m mobility_data_platform.ingestion.nyc_taxi --dataset-type yellow --year 2024 --month 1 --local-raw-root .local/raw
+```
+
+```powershell
+# Windows PowerShell
 $env:PYTHONPATH="src"
 python -m mobility_data_platform.ingestion.nyc_taxi --dataset-type yellow --year 2024 --month 1 --local-raw-root .local/raw
 ```
