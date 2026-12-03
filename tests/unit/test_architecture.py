@@ -13,7 +13,9 @@ def test_default_architecture_matches_platform_blueprint() -> None:
         DataLayer.SILVER,
         DataLayer.GOLD,
     )
-    assert {service.capability: service.technology for service in DEFAULT_ARCHITECTURE.services} == {
+    assert {
+        service.capability: service.technology for service in DEFAULT_ARCHITECTURE.services
+    } == {
         "storage": "Amazon S3",
         "table_format": "Apache Iceberg",
         "compute": "Apache Spark on EMR",

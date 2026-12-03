@@ -15,12 +15,13 @@ from __future__ import annotations
 import argparse
 import json
 import shutil
+from collections.abc import Callable, Mapping
 from dataclasses import asdict, dataclass
 from datetime import UTC, datetime
 from enum import StrEnum
 from hashlib import sha256
 from pathlib import Path
-from typing import TYPE_CHECKING, Callable, Mapping, Protocol
+from typing import TYPE_CHECKING, Protocol
 from urllib.request import urlopen
 
 if TYPE_CHECKING:
@@ -38,7 +39,8 @@ class NYCTaxiDatasetType(StrEnum):
     YELLOW = "yellow"
     GREEN = "green"
     FHV = "fhv"
-    HVFHV = "hvfhv"
+    # High Volume For-Hire Vehicle: TLC publishes these files as fhvhv_tripdata_YYYY-MM.parquet
+    FHVHV = "fhvhv"
 
 
 @dataclass(frozen=True, slots=True)
@@ -190,7 +192,9 @@ class S3ObjectStore:
         metadata: Mapping[str, str],
     ) -> str:
         extra_args = {"ContentType": content_type, "Metadata": dict(metadata)}
-        self.client.upload_file(str(source_path), self.bucket_name, self._full_key(object_key), ExtraArgs=extra_args)
+        self.client.upload_file(
+            str(source_path), self.bucket_name, self._full_key(object_key), ExtraArgs=extra_args
+        )
         return self.uri_for_key(object_key)
 
     def write_text(self, text: str, object_key: str, *, content_type: str) -> str:

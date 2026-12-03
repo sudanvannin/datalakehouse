@@ -22,7 +22,9 @@ class FakeS3Client:
         self.uploads: list[dict[str, object]] = []
         self.puts: list[dict[str, object]] = []
 
-    def upload_file(self, filename: str, bucket: str, key: str, ExtraArgs: dict[str, object]) -> None:
+    def upload_file(
+        self, filename: str, bucket: str, key: str, ExtraArgs: dict[str, object]
+    ) -> None:
         self.uploads.append(
             {
                 "filename": filename,
@@ -78,8 +80,13 @@ def test_local_object_store_ingestion_writes_raw_file_and_manifest() -> None:
 
     result = service.ingest(dataset, LOCAL_STAGING_ROOT)
 
-    expected_raw_path = LOCAL_RAW_ROOT / "nyc_taxi" / "green" / "year=2024" / "month=02" / (
-        "green_tripdata_2024-02.parquet"
+    expected_raw_path = (
+        LOCAL_RAW_ROOT
+        / "nyc_taxi"
+        / "green"
+        / "year=2024"
+        / "month=02"
+        / ("green_tripdata_2024-02.parquet")
     )
     expected_manifest_path = (
         LOCAL_RAW_ROOT
@@ -104,7 +111,7 @@ def test_local_object_store_ingestion_writes_raw_file_and_manifest() -> None:
 
 
 def test_s3_object_store_ingestion_uses_expected_bucket_keys_and_metadata() -> None:
-    dataset = NYCTaxiDataset(NYCTaxiDatasetType.HVFHV, 2024, 3)
+    dataset = NYCTaxiDataset(NYCTaxiDatasetType.FHVHV, 2024, 3)
     fake_client = FakeS3Client()
     object_store = S3ObjectStore(
         bucket_name="mobility-dev-raw",
@@ -120,18 +127,18 @@ def test_s3_object_store_ingestion_uses_expected_bucket_keys_and_metadata() -> N
     result = service.ingest(dataset, S3_STAGING_ROOT)
 
     assert result.raw_uri == (
-        "s3://mobility-dev-raw/landing/nyc_taxi/hvfhv/year=2024/month=03/"
-        "hvfhv_tripdata_2024-03.parquet"
+        "s3://mobility-dev-raw/landing/nyc_taxi/fhvhv/year=2024/month=03/"
+        "fhvhv_tripdata_2024-03.parquet"
     )
     assert fake_client.uploads[0]["bucket"] == "mobility-dev-raw"
     assert fake_client.uploads[0]["key"] == (
-        "landing/nyc_taxi/hvfhv/year=2024/month=03/hvfhv_tripdata_2024-03.parquet"
+        "landing/nyc_taxi/fhvhv/year=2024/month=03/fhvhv_tripdata_2024-03.parquet"
     )
     assert fake_client.uploads[0]["extra_args"] == {
         "ContentType": "application/octet-stream",
         "Metadata": {
             "dataset": "nyc_taxi",
-            "dataset_type": "hvfhv",
+            "dataset_type": "fhvhv",
             "year": "2024",
             "month": "03",
             "source_url": dataset.source_url,
@@ -139,7 +146,7 @@ def test_s3_object_store_ingestion_uses_expected_bucket_keys_and_metadata() -> N
         },
     }
     assert fake_client.puts[-1]["Key"] == (
-        "landing/nyc_taxi/hvfhv/year=2024/month=03/manifests/20260311T221500Z.json"
+        "landing/nyc_taxi/fhvhv/year=2024/month=03/manifests/20260311T221500Z.json"
     )
 
 

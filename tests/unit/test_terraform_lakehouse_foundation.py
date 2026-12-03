@@ -1,6 +1,5 @@
 from pathlib import Path
 
-
 REPO_ROOT = Path(__file__).resolve().parents[2]
 MODULE_ROOT = REPO_ROOT / "terraform" / "modules" / "lakehouse_storage"
 DEV_ENV_ROOT = REPO_ROOT / "terraform" / "environments" / "dev"
@@ -61,11 +60,11 @@ def test_dev_environment_wires_the_reusable_module() -> None:
     tfvars_example = read_text(DEV_ENV_ROOT / "terraform.tfvars.example")
 
     assert 'module "lakehouse_storage"' in main_tf
-    assert '../../modules/lakehouse_storage' in main_tf
+    assert "../../modules/lakehouse_storage" in main_tf
     assert "bucket_name_prefix = var.bucket_name_prefix" in main_tf
     assert "default_tags" in main_tf
     assert 'variable "bucket_name_prefix"' in variables_tf
-    assert "bucket_name_prefix = \"mobility-dev-123456789012\"" in tfvars_example
+    assert 'bucket_name_prefix = "mobility-dev-123456789012"' in tfvars_example
 
 
 def test_storage_foundation_doc_exists() -> None:

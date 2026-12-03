@@ -16,7 +16,7 @@ It should not mix in business rules, schema cleanup, or enrichment. Those belong
 
 The ingestion code builds the official monthly NYC Taxi parquet URL deterministically from:
 
-- dataset type
+- dataset type (`yellow`, `green`, `fhv` or `fhvhv`, the TLC file prefixes)
 - year
 - month
 

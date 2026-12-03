@@ -2,7 +2,6 @@ from pathlib import Path
 
 from mobility_data_platform.architecture import DEFAULT_ARCHITECTURE, repository_paths
 
-
 REPO_ROOT = Path(__file__).resolve().parents[2]
 
 
@@ -22,7 +21,9 @@ def test_top_level_platform_domains_are_documented() -> None:
         "docs/README.md",
     )
     for relative_path in documented_paths:
-        assert (REPO_ROOT / relative_path).is_file(), f"Missing documentation anchor: {relative_path}"
+        assert (REPO_ROOT / relative_path).is_file(), (
+            f"Missing documentation anchor: {relative_path}"
+        )
 
 
 def test_repository_contract_tracks_documented_areas() -> None:

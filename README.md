@@ -55,9 +55,15 @@ python -m pytest
 
 The first ingestion feature lands official NYC Taxi parquet files into the RAW layer without transforming them.
 
-Local test run:
+Local test run (`--dataset-type` accepts `yellow`, `green`, `fhv` and `fhvhv`):
 
 ```bash
-$env:PYTHONPATH="src"
+PYTHONPATH=src python -m mobility_data_platform.ingestion.nyc_taxi --dataset-type yellow --year 2024 --month 1 --local-raw-root .local/raw
+```
+
+On PowerShell:
+
+```powershell
+$env:PYTHONPATH = "src"
 python -m mobility_data_platform.ingestion.nyc_taxi --dataset-type yellow --year 2024 --month 1 --local-raw-root .local/raw
 ```
